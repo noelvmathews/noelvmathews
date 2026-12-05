@@ -4,9 +4,9 @@ import random
 from cine import *
 
 T = 18.0
-H = 500
-BAR = 52
-CX, CY = 360, 250
+H = 300
+BAR = 34
+CX, CY = 360, 150
 
 
 def hero():
@@ -22,28 +22,28 @@ def hero():
     css += '.main{animation:main 18s linear infinite both}'
     # slow camera push on the title block
     css += kf('push', [(0, 'transform:scale(1.0)'), (2.6, 'transform:scale(1.0)'), (17.6, 'transform:scale(1.045)')], T)
-    css += '.push{transform-origin:360px 250px;animation:push 18s linear infinite both}'
+    css += '.push{transform-origin:360px 150px;animation:push 18s linear infinite both}'
     # countdown numbers
     for i, (a, b) in enumerate(((0.25, 0.95), (0.95, 1.65), (1.65, 2.35))):
         css += kf(f'n{i}', [(0, 'opacity:0;transform:scale(1.15)'), (max(a - .001, 0), 'opacity:0;transform:scale(1.15)'),
                             (a + .12, 'opacity:1;transform:scale(1)'), (b - .05, 'opacity:1;transform:scale(1)'),
                             (b, 'opacity:0;transform:scale(.96)'), (T, 'opacity:0')], T)
-        css += f'.n{i}{{transform-origin:360px 290px;animation:n{i} 18s linear infinite both}}'
+        css += f'.n{i}{{transform-origin:360px 170px;animation:n{i} 18s linear infinite both}}'
     # clock wipe sweeps
     steps = [(0, 'transform:rotate(0deg)')]
     for a in (0.25, 0.95, 1.65):
         steps += [(a, 'transform:rotate(0deg)', 'linear'), (a + .69, 'transform:rotate(360deg)', 'linear'), (a + .70, 'transform:rotate(0deg)', 'linear')]
     steps += [(T, 'transform:rotate(0deg)')]
-    css += kf('wipe', steps, T) + '.wipe{transform-origin:360px 250px;animation:wipe 18s linear infinite both}'
+    css += kf('wipe', steps, T) + '.wipe{transform-origin:360px 150px;animation:wipe 18s linear infinite both}'
     # iris flash
     css += kf('flash', [(0, 'opacity:0'), (2.3, 'opacity:0', 'ease-in'), (2.46, 'opacity:.95'), (2.8, 'opacity:0'), (T, 'opacity:0')], T)
     css += '.flash{animation:flash 18s linear infinite both}'
     # letterbox bars: slam closed at 2.4, reopen
     css += kf('barT', [(0, 'transform:translateY(0)'), (2.3, 'transform:translateY(0)', 'cubic-bezier(.7,0,.9,.4)'),
-                       (2.52, 'transform:translateY(198px)'), (2.9, 'transform:translateY(198px)'),
+                       (2.52, 'transform:translateY(116px)'), (2.9, 'transform:translateY(116px)'),
                        (3.9, 'transform:translateY(0)'), (T, 'transform:translateY(0)')], T)
     css += kf('barB', [(0, 'transform:translateY(0)'), (2.3, 'transform:translateY(0)', 'cubic-bezier(.7,0,.9,.4)'),
-                       (2.52, 'transform:translateY(-198px)'), (2.9, 'transform:translateY(-198px)'),
+                       (2.52, 'transform:translateY(-116px)'), (2.9, 'transform:translateY(-116px)'),
                        (3.9, 'transform:translateY(0)'), (T, 'transform:translateY(0)')], T)
     css += '.barT{animation:barT 18s linear infinite both}.barB{animation:barB 18s linear infinite both}'
     css += kf('barfx', [(0, 'opacity:1'), (2.25, 'opacity:1'), (2.4, 'opacity:0'), (3.7, 'opacity:0'), (4.1, 'opacity:1'), (T, 'opacity:1')], T)
@@ -53,18 +53,18 @@ def hero():
     def enter(name, t0, d=1.7, spacing0=38, spacing1=10):
         return kf(name, [(0, f'opacity:0;letter-spacing:{spacing0}px'), (t0, f'opacity:0;letter-spacing:{spacing0}px'),
                          (t0 + d, f'opacity:1;letter-spacing:{spacing1}px'), (T, f'opacity:1;letter-spacing:{spacing1 - 4}px')], T)
-    css += enter('t1', 3.3, 1.9, 40, 12) + enter('t2', 3.9, 1.9, 34, 11)
+    css += enter('t1', 3.1, 1.8, 28, 9) + enter('t2', 3.9, 1.9, 34, 11)
     css += '.t1{animation:t1 18s linear infinite both}.t2{animation:t2 18s linear infinite both}'
-    css += kf('capIn', [(0, 'opacity:0;letter-spacing:22px'), (4.6, 'opacity:0;letter-spacing:22px'), (6.0, 'opacity:1;letter-spacing:9px'), (T, 'opacity:1;letter-spacing:10px')], T)
+    css += kf('capIn', [(0, 'opacity:0;letter-spacing:14px'), (4.6, 'opacity:0;letter-spacing:14px'), (6.0, 'opacity:1;letter-spacing:6px'), (T, 'opacity:1;letter-spacing:6.5px')], T)
     css += '.cap{animation:capIn 18s linear infinite both}'
     css += kf('roleIn', [(0, 'opacity:0;transform:translateY(10px)'), (5.6, 'opacity:0;transform:translateY(10px)'), (6.8, 'opacity:1;transform:none'), (T, 'opacity:1')], T)
     css += '.role{animation:roleIn 18s linear infinite both}'
     css += kf('ruleIn', [(0, 'transform:scaleX(0)'), (5.2, 'transform:scaleX(0)'), (6.6, 'transform:scaleX(1)'), (T, 'transform:scaleX(1)')], T)
-    css += '.ruleIn{transform-origin:360px 392px;animation:ruleIn 18s linear infinite both}'
+    css += '.ruleIn{transform-origin:360px 190px;animation:ruleIn 18s linear infinite both}'
     # anamorphic flare
     css += kf('flareIn', [(0, 'transform:scaleX(0);opacity:0'), (2.6, 'transform:scaleX(0);opacity:0'), (3.1, 'transform:scaleX(1);opacity:1'),
                           (5.5, 'transform:scaleX(1);opacity:.55'), (9, 'transform:scaleX(.9);opacity:.85'), (13, 'transform:scaleX(1);opacity:.5'), (T, 'transform:scaleX(.92);opacity:.7')], T)
-    css += '.flare{transform-origin:360px 250px;animation:flareIn 18s ease-in-out infinite both}'
+    css += '.flare{transform-origin:360px 150px;animation:flareIn 18s ease-in-out infinite both}'
     # subtitles
     subs = [(4.4, 8.2), (8.6, 12.4), (12.8, 16.6)]
     for i, (a, b) in enumerate(subs):
@@ -93,7 +93,6 @@ def hero():
     css += '@keyframes ringp{0%,100%{opacity:.35}50%{opacity:.9}}.ringp{animation:ringp 0.7s ease-in-out infinite}'
 
     defs = f'''
-<filter id="tb" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"><animate attributeName="stdDeviation" values="24;24;0;0" keyTimes="0;{3.3 / T:.4f};{5.4 / T:.4f};1" dur="{T}s" repeatCount="indefinite"/></feGaussianBlur></filter>
 <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0" gradientTransform="translate(-300 0)">
  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
  <animateTransform attributeName="gradientTransform" type="translate" values="-320 0;-320 0;760 0;760 0" keyTimes="0;.28;.5;1" dur="{T}s" repeatCount="indefinite"/>
@@ -107,20 +106,20 @@ def hero():
 
     b = ''
     # ===== leader
-    r = 128
+    r = 74
     wx = CX + r * math.sin(math.radians(70))
     wy = CY - r * math.cos(math.radians(70))
     leader = f'<g class="ldr">'
     leader += f'<rect width="{W}" height="{H}" fill="#0A0102"/>'
     leader += f'<circle cx="{CX}" cy="{CY}" r="{r}" fill="none" stroke="{RED}" stroke-width="2" class="ringp"/>'
-    leader += f'<circle cx="{CX}" cy="{CY}" r="{r - 30}" fill="none" stroke="{DIM}" stroke-width="1"/>'
+    leader += f'<circle cx="{CX}" cy="{CY}" r="{r - 18}" fill="none" stroke="{DIM}" stroke-width="1"/>'
     leader += f'<path class="wipe" d="M{CX} {CY}L{CX} {CY - r}A{r} {r} 0 0 1 {wx:.1f} {wy:.1f}Z" fill="url(#wedge)"/>'
     leader += f'<path d="M0 {CY}H{W}M{CX} {BAR}V{H - BAR}" stroke="{DEEP}" stroke-width="1"/>'
-    leader += f'<path d="M{CX - r - 22} {CY}H{CX - r + 18}M{CX + r - 18} {CY}H{CX + r + 22}M{CX} {CY - r - 22}V{CY - r + 18}M{CX} {CY + r - 18}V{CY + r + 22}" stroke="{HOT}" stroke-width="2"/>'
+    leader += f'<path d="M{CX - r - 14} {CY}H{CX - r + 10}M{CX + r - 10} {CY}H{CX + r + 14}M{CX} {CY - r - 14}V{CY - r + 10}M{CX} {CY + r - 10}V{CY + r + 14}" stroke="{HOT}" stroke-width="2"/>'
     for i, n in enumerate((3, 2, 1)):
-        leader += f'<text class="serif n{i}" x="{CX}" y="{CY + 52}" text-anchor="middle" font-size="150" fill="{BONE}">{n}</text>'
-    leader += f'<text class="m" x="{CX}" y="{BAR + 44}" text-anchor="middle" font-size="15" letter-spacing="7" fill="{MUTE}">REEL 01 · SYNC</text>'
-    leader += f'<text class="m pulse" x="{CX}" y="{H - BAR - 28}" text-anchor="middle" font-size="15" letter-spacing="7" fill="{HOT}">PICTURE START</text>'
+        leader += f'<text class="serif n{i}" x="{CX}" y="{CY + 30}" text-anchor="middle" font-size="84" fill="{BONE}">{n}</text>'
+    leader += f'<text class="m" x="{CX}" y="{BAR + 22}" text-anchor="middle" font-size="13" letter-spacing="6" fill="{MUTE}">REEL 01 · SYNC</text>'
+    leader += f'<text class="m pulse" x="{CX}" y="{H - BAR - 12}" text-anchor="middle" font-size="13" letter-spacing="6" fill="{HOT}">PICTURE START</text>'
     leader += '</g>'
 
     # ===== main scene
@@ -130,11 +129,11 @@ def hero():
     main += f'<ellipse class="leakA" cx="120" cy="{H}" rx="320" ry="190" fill="url(#glow)" opacity=".75"/>'
     main += f'<ellipse class="leakB" cx="640" cy="40" rx="300" ry="170" fill="url(#glow)" opacity=".55"/>'
     # horizon glow behind the title
-    main += f'<ellipse cx="{CX}" cy="{CY}" rx="420" ry="120" fill="url(#glow)" opacity=".5"/>'
+    main += f'<ellipse cx="{CX}" cy="{CY}" rx="420" ry="80" fill="url(#glow)" opacity=".5"/>'
     # flare
-    main += f'<g class="flare"><ellipse cx="{CX}" cy="{CY}" rx="380" ry="3.2" fill="url(#flr)"/><ellipse cx="{CX}" cy="{CY}" rx="300" ry="26" fill="url(#flr)" opacity=".22"/></g>'
+    main += f'<g class="flare"><ellipse cx="{CX}" cy="{CY}" rx="380" ry="3.2" fill="url(#flr)"/><ellipse cx="{CX}" cy="{CY}" rx="300" ry="18" fill="url(#flr)" opacity=".22"/></g>'
     # caption
-    main += f'<text class="m cap" x="{CX}" y="148" text-anchor="middle" font-size="15" fill="{ROSE}">FOUNDER · CODEKOOTU</text>'
+    main += f'<text class="m cap" x="{CX}" y="{BAR + 36}" text-anchor="middle" font-size="13" fill="{ROSE}">FOUNDER · CODEKOOTU</text>'
     # title block (blurred in via filter)
     def title(txt, y, size, cls):
         s = ''
@@ -143,11 +142,11 @@ def hero():
         s += f'<text class="serif {cls}" x="{CX}" y="{y}" text-anchor="middle" font-size="{size}" font-weight="700" fill="url(#chrome)">{txt}</text>'
         s += f'<text class="serif {cls}" x="{CX}" y="{y}" text-anchor="middle" font-size="{size}" font-weight="700" fill="url(#sheen)">{txt}</text>'
         return s
-    main += '<g filter="url(#tb)">' + title('NOEL', 262, 128, 't1') + title('MATHEWS', 352, 92, 't2') + '</g>'
-    main += f'<rect class="ruleIn" x="{CX - 150}" y="391" width="300" height="1.5" fill="url(#rule)"/>'
-    main += f'<text class="m role" x="{CX}" y="420" text-anchor="middle" font-size="15" letter-spacing="6" fill="{MUTE}">BACKEND  /  SECURITY  /  ML</text>'
-    main += f'<text class="m secret" x="{CX}" y="{BAR + 24}" text-anchor="middle" font-size="13" letter-spacing="4" fill="{HOT}">▼ STAY FOR THE POST-CREDITS SCENE</text>'
-    main += embers(W, H, 26, seed=7, top=BAR, bottom=H - BAR)
+    main += '<g>' + title('NOEL MATHEWS', 168, 60, 't1') + '</g>'
+    main += f'<rect class="ruleIn" x="{CX - 130}" y="190" width="260" height="1.5" fill="url(#rule)"/>'
+    main += f'<text class="m role" x="{CX}" y="220" text-anchor="middle" font-size="13" letter-spacing="5" fill="{MUTE}">BACKEND  /  SECURITY  /  ML</text>'
+    main += f'<text class="m secret" x="{CX}" y="{BAR + 18}" text-anchor="middle" font-size="12" letter-spacing="3" fill="{HOT}">▼ STAY FOR THE POST-CREDITS SCENE</text>'
+    main += embers(W, H, 18, seed=7, top=BAR, bottom=H - BAR)
     # film scratches
     rnd = random.Random(4)
     for i in range(3):
@@ -159,9 +158,9 @@ def hero():
     bars = f'<rect class="barT" x="0" y="-300" width="{W}" height="{300 + BAR}" fill="#000"/><rect class="barB" x="0" y="{H - BAR}" width="{W}" height="{300 + BAR}" fill="#000"/>'
     # bar content
     fx = '<g class="barfx">'
-    fx += f'<circle class="blink" cx="30" cy="{BAR / 2 + 1}" r="5" fill="{HOT}"/>'
-    fx += f'<text class="m" x="44" y="{BAR / 2 + 6}" font-size="15" letter-spacing="4" fill="{BONE}">REC</text>'
-    fx += f'<text class="m" x="{CX}" y="{BAR / 2 + 6}" text-anchor="middle" font-size="13" letter-spacing="5" fill="{DIM}">KOCHI · INDIA</text>'
+    fx += f'<circle class="blink" cx="30" cy="{BAR / 2 + 1}" r="4" fill="{HOT}"/>'
+    fx += f'<text class="m" x="44" y="{BAR / 2 + 6}" font-size="13" letter-spacing="4" fill="{BONE}">REC</text>'
+    fx += f'<text class="m" x="{CX}" y="{BAR / 2 + 6}" text-anchor="middle" font-size="12" letter-spacing="5" fill="{MUTE}">KOCHI · INDIA</text>'
     # timecode odometer  00:0S:FF
     def col(x, cls, digits):
         g = f'<g transform="translate({x} {BAR / 2 - 11})"><g clip-path="url(#odoclip)"><g class="{cls}">'
@@ -180,7 +179,7 @@ def hero():
              'Backend systems. Cybersecurity. Machine learning.',
              'I break things to learn. Then I build them better.']
     for i, ln in enumerate(lines):
-        fx += f'<text class="sub{i}" x="{CX}" y="{H - BAR / 2 + 7}" text-anchor="middle" font-size="19" fill="{BONE}">{esc(ln)}</text>'
+        fx += f'<text class="sub{i}" x="{CX}" y="{H - BAR / 2 + 5}" text-anchor="middle" font-size="17" fill="{BONE}">{esc(ln)}</text>'
     fx += '</g>'
 
     over = f'<rect class="flash" width="{W}" height="{H}" fill="url(#flashg)"/>'
