@@ -1,24 +1,28 @@
 <div align="center">
 
-<img src="assets/terminal.svg" width="100%" alt="NOEL — crimson pixel-grid terminal profile banner" />
+<img src="assets/noel-hero.png" width="100%" alt="Noel Varghese Mathews — crimson pixel-art profile banner" />
 
-[![GitHub](https://img.shields.io/badge/GITHUB-09090B?style=for-the-badge&logo=github&logoColor=FF2A3C)](https://github.com/noelvmathews)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-09090B?style=for-the-badge&logo=linkedin&logoColor=FF2A3C)](https://www.linkedin.com/in/noelvmathews/)
-[![Code Kootu](https://img.shields.io/badge/CODE_KOOTU-09090B?style=for-the-badge&logo=gitbook&logoColor=FF2A3C)](https://codekootu.codes)
-[![Codeforces](https://img.shields.io/badge/CODEFORCES-09090B?style=for-the-badge&logo=codeforces&logoColor=FF2A3C)](https://codeforces.com/profile/noelvmathews)
+[![GITHUB](https://img.shields.io/badge/GITHUB-09090B?style=for-the-badge&logo=github&logoColor=FF2A3C)](https://github.com/noelvmathews)
+[![LINKEDIN](https://img.shields.io/badge/LINKEDIN-09090B?style=for-the-badge&logo=linkedin&logoColor=FF2A3C)](https://www.linkedin.com/in/noelvmathews/)
+[![CODE KOOTU](https://img.shields.io/badge/CODE_KOOTU-09090B?style=for-the-badge&logo=gitbook&logoColor=FF2A3C)](https://codekootu.codes)
+[![CODEFORCES](https://img.shields.io/badge/CODEFORCES-09090B?style=for-the-badge&logo=codeforces&logoColor=FF2A3C)](https://codeforces.com/profile/noelvmathews)
 
 </div>
 
+---
+
+### <span style="color:#ff2a3c">01</span> &nbsp; `whoami`
+
 ```text
-┌──[ noelvmathews@github ]───────────────────────────────────────────────┐
-│  NAME      Noel Varghese Mathews                                      │
-│  ROLE      Systems Architect & Full-Stack Developer                   │
-│  BUILDING  Code Kootu                                                  │
-│  BASE      Aluva / Kochi, India                                        │
-└───────────────────────────────────────────────────────────────────────┘
+┌──[ noelvmathews@github ]──────────────────────────────────────────────┐
+│  NAME      Noel Varghese Mathews                                     │
+│  ROLE      Systems Architect & Full-Stack Developer                  │
+│  BUILDING  Code Kootu                                                 │
+│  BASE      Aluva / Kochi, India                                       │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
-## `~/about`
+### <span style="color:#ff2a3c">02</span> &nbsp; `git log --oneline`
 
 ```bash
 $ git log --graph --oneline --decorate
@@ -29,17 +33,17 @@ $ git log --graph --oneline --decorate
 * 1e0f411 init: B.Tech CSE (Elevate) @ MITS Kochi | C++, Python, Web & Embedded Systems
 ```
 
-## `~/toolchain`
+### <span style="color:#ff2a3c">03</span> &nbsp; `toolchain`
 
-<img src="assets/skills-grid.svg" width="100%" alt="Pixel-grid technology badges: Python, C++, TypeScript, JavaScript, Next.js, Node.js, SQL, Supabase, Linux, Kali Linux, Arduino, ESP32, Git and Docker." />
+<img src="assets/skills-grid.svg" width="100%" alt="Technology stack in a crimson pixel-grid layout" />
 
-## `~/projects`
+### <span style="color:#ff2a3c">04</span> &nbsp; `selected_projects`
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### [01 / LIFE OS](https://github.com/noelvmathews/life-os)
+**[01 / LIFE OS](https://github.com/noelvmathews/life-os)**
 
 A personal dashboard connecting academics, calendar, expenses and everyday systems.
 
@@ -48,7 +52,7 @@ A personal dashboard connecting academics, calendar, expenses and everyday syste
 </td>
 <td width="50%" valign="top">
 
-### [02 / ORTHOS](https://github.com/noelvmathews/orthos)
+**[02 / ORTHOS](https://github.com/noelvmathews/orthos)**
 
 Interactive 2D orthographic projection and 3D engineering graphics visualizer.
 
@@ -59,7 +63,7 @@ Interactive 2D orthographic projection and 3D engineering graphics visualizer.
 <tr>
 <td width="50%" valign="top">
 
-### [03 / VOIDFLOW](https://github.com/noelvmathews/voidflow)
+**[03 / VOIDFLOW](https://github.com/noelvmathews/voidflow)**
 
 Smart-city flood prevention concept with sensing and automated drainage redirection.
 
@@ -68,7 +72,7 @@ Smart-city flood prevention concept with sensing and automated drainage redirect
 </td>
 <td width="50%" valign="top">
 
-### [04 / CODE KOOTU](https://codekootu.codes)
+**[04 / CODE KOOTU](https://codekootu.codes)**
 
 Platform and digital home for a student-led technology collective.
 
@@ -78,13 +82,13 @@ Platform and digital home for a student-led technology collective.
 </tr>
 </table>
 
-## `~/github --stats`
+### <span style="color:#ff2a3c">05</span> &nbsp; `github_stats`
 
-<img src="assets/github-stats.svg" width="100%" alt="Automatically refreshed GitHub profile statistics." />
+<img src="assets/github-stats.svg" width="100%" alt="GitHub statistics" />
 
-## `~/activity --heatmap`
+### <span style="color:#ff2a3c">06</span> &nbsp; `contribution_activity`
 
-<img src="assets/activity.svg" width="100%" alt="GitHub contribution activity over the last 12 months." />
+<img src="assets/activity.svg" width="100%" alt="GitHub contribution activity" />
 
 <div align="center">
 

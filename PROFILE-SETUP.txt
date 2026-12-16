@@ -1,0 +1,5 @@
+PROFILE README SETUP
+
+This package replaces the profile README and adds a custom crimson pixel-art banner generated from your supplied portrait.
+Upload the CONTENTS of this folder to the root of https://github.com/noelvmathews/noelvmathews and commit to main. Preserve the assets/, scripts/, and .github/ folders.
+The workflow in .github/workflows/profile-stats.yml refreshes the generated GitHub statistics on its schedule.
