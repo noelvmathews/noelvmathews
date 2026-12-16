@@ -5,28 +5,12 @@ from datetime import datetime, timezone
 
 # ==============================================================================
 # NOEL VARGHESE MATHEWS — CONTRIBUTION-SQUARE MATRIX (STACK, STATS, STREAK ONLY)
-# Generates both Dark (#0d1117) and Light (#ffffff) SVG suites + README.md
+# Zero external dependencies • Valid XML-escaped SVGs • Dark & Light Modes
 # ==============================================================================
 
 CONFIG = {
     "username": os.getenv("GITHUB_USERNAME", "noelvmathews"),
     "token": os.getenv("GITHUB_TOKEN", ""),
-    "stack": [
-        ("JavaScript", "#F7DF1E", "JS"),
-        ("TypeScript", "#3178C6", "TS"),
-        ("React", "#61DAFB", "⚛"),
-        ("Next.js", "#FFFFFF", "N"),
-        ("Node.js", "#339933", "⬢"),
-        ("Python", "#3776AB", "PY"),
-        ("C++", "#00599C", "C++"),
-        ("MySQL", "#4479A1", "SQL"),
-        ("Supabase", "#3ECF8E", "⚡"),
-        ("Kali Linux", "#557C94", "🐉"),
-        ("Arduino", "#00979D", "∞"),
-        ("Tailwind", "#06B6D4", "〰"),
-        ("Git", "#F05032", "⎇"),
-        ("Docker", "#2496ED", "🐳"),
-    ],
     "socials": [
         ("GitHub", "https://github.com/noelvmathews"),
         ("Code Kootu", "https://codekootu.codes"),
@@ -44,7 +28,7 @@ THEMES = {
         "grid_empty": "#161b22",
         "levels": ["#161b22", "#4c0d16", "#8c1626", "#cf2236", "#ff3347"],
         "waffle": ["#ff2a3c", "#c91c2e", "#871421", "#4d1219", "#262c36"],
-        "nextjs_fg": "#ffffff",
+        "mono": "#ffffff",
     },
     "light": {
         "text_main": "#1f2328",
@@ -54,7 +38,7 @@ THEMES = {
         "grid_empty": "#ebedf0",
         "levels": ["#ebedf0", "#ffccd2", "#ff8592", "#e63946", "#b80d1e"],
         "waffle": ["#d91c2e", "#ef4444", "#f87171", "#fca5a5", "#d0d7de"],
-        "nextjs_fg": "#1f2328",
+        "mono": "#1f2328",
     },
 }
 
@@ -62,23 +46,23 @@ THEMES = {
 def fetch_github_data(username: str, token: str) -> dict:
     """Pulls live GitHub GraphQL stats, languages & 52-week contribution calendar."""
     fallback = {
-        "commits": 1070,
+        "commits": 52,
         "prs": 64,
         "issues": 89,
-        "stars": 311,
-        "repos": 42,
-        "total_contribs": 2486,
-        "current_streak": 12,
-        "longest_streak": 34,
+        "stars": 12,
+        "repos": 18,
+        "total_contribs": 240,
+        "current_streak": 4,
+        "longest_streak": 14,
         "languages": [
-            ("TypeScript", 34),
+            ("TypeScript", 45),
             ("Python", 28),
-            ("C++", 18),
-            ("JavaScript", 12),
-            ("HTML/CSS", 8),
+            ("C++", 15),
+            ("JavaScript", 8),
+            ("HTML/CSS", 4),
         ],
         "months": ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
-        "heatmap": [[(c * 3 + r * 5) % 5 for r in range(7)] for c in range(52)],
+        "heatmap": [[0 for _ in range(7)] for _ in range(52)],
     }
     if not token:
         return fallback
@@ -102,7 +86,6 @@ def fetch_github_data(username: str, token: str) -> dict:
           contributionCalendar {
             totalContributions
             weeks {
-              firstDay
               contributionDays { contributionCount }
             }
           }
@@ -127,11 +110,11 @@ def fetch_github_data(username: str, token: str) -> dict:
         cc = user["contributionsCollection"]
         repos = user["repositories"]["nodes"]
 
-        fallback["commits"] = cc["totalCommitContributions"] or fallback["commits"]
-        fallback["prs"] = cc["totalPullRequestContributions"] or fallback["prs"]
-        fallback["issues"] = cc["totalIssueContributions"] or fallback["issues"]
-        fallback["repos"] = user["repositories"]["totalCount"] or fallback["repos"]
-        fallback["stars"] = sum(r["stargazerCount"] for r in repos) or fallback["stars"]
+        fallback["commits"] = cc["totalCommitContributions"]
+        fallback["prs"] = cc["totalPullRequestContributions"]
+        fallback["issues"] = cc["totalIssueContributions"]
+        fallback["repos"] = user["repositories"]["totalCount"]
+        fallback["stars"] = sum(r["stargazerCount"] for r in repos)
         fallback["total_contribs"] = cc["contributionCalendar"]["totalContributions"]
 
         lang_map = {}
@@ -172,33 +155,121 @@ def fetch_github_data(username: str, token: str) -> dict:
         fallback["current_streak"] = max(1, cur)
         fallback["longest_streak"] = max(cur, longest)
     except Exception as exc:
-        print(f"[info] Using seeded stats (API skipped: {exc})")
+        print(f"[info] Using seeded stats: {exc}")
 
     return fallback
 
 
+def render_stack_icon(name: str, cx: int, cy: int, mono: str) -> str:
+    """Returns crisp, valid XML vector graphics for each tech stack item."""
+    if name == "JavaScript":
+        return (
+            f'<rect x="{cx-16}" y="{cy-16}" width="32" height="32" rx="5" fill="#F7DF1E"/>'
+            f'<text x="{cx+2}" y="{cy+10}" text-anchor="middle" fill="#000000" font-family="sans-serif" font-size="15" font-weight="900">JS</text>'
+        )
+    if name == "TypeScript":
+        return (
+            f'<rect x="{cx-16}" y="{cy-16}" width="32" height="32" rx="5" fill="#3178C6"/>'
+            f'<text x="{cx+1}" y="{cy+10}" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="900">TS</text>'
+        )
+    if name == "React":
+        return (
+            f'<circle cx="{cx}" cy="{cy}" r="3" fill="#61DAFB"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(60 {cx} {cy})"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(120 {cx} {cy})"/>'
+        )
+    if name == "Next.js":
+        return (
+            f'<circle cx="{cx}" cy="{cy}" r="16" stroke="{mono}" stroke-width="1.8" fill="none"/>'
+            f'<path d="M{cx-6} {cy+7}V{cy-7}L{cx+7} {cy+9}M{cx+6} {cy-7}V{cy+2}" stroke="{mono}" stroke-width="2" stroke-linecap="round"/>'
+        )
+    if name == "Node.js":
+        return (
+            f'<polygon points="{cx},{cy-17} {cx+15},{cy-8} {cx+15},{cy+8} {cx},{cy+17} {cx-15},{cy+8} {cx-15},{cy-8}" fill="#339933"/>'
+            f'<text x="{cx}" y="{cy+4}" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="10" font-weight="800">JS</text>'
+        )
+    if name == "Python":
+        return (
+            f'<rect x="{cx-13}" y="{cy-14}" width="18" height="14" rx="5" fill="#3776AB"/>'
+            f'<rect x="{cx-5}" y="{cy}" width="18" height="14" rx="5" fill="#FFD43B"/>'
+            f'<circle cx="{cx-7}" cy="{cy-9}" r="1.5" fill="#FFFFFF"/>'
+            f'<circle cx="{cx+7}" cy="{cy+9}" r="1.5" fill="#3776AB"/>'
+        )
+    if name == "C++":
+        return (
+            f'<polygon points="{cx},{cy-17} {cx+15},{cy-8} {cx+15},{cy+8} {cx},{cy+17} {cx-15},{cy+8} {cx-15},{cy-8}" fill="#00599C"/>'
+            f'<text x="{cx}" y="{cy+4}" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="800">C++</text>'
+        )
+    if name == "MySQL":
+        return (
+            f'<ellipse cx="{cx}" cy="{cy-9}" rx="13" ry="5" stroke="#4479A1" stroke-width="1.8" fill="none"/>'
+            f'<path d="M{cx-13} {cy-9}V{cy+9}C{cx-13} {cy+12} {cx+13} {cy+12} {cx+13} {cy+9}V{cy-9}" stroke="#4479A1" stroke-width="1.8" fill="none"/>'
+            f'<path d="M{cx-13} {cy}C{cx-13} {cy+3} {cx+13} {cy+3} {cx+13} {cy}" stroke="#F29111" stroke-width="1.8" fill="none"/>'
+        )
+    if name == "Supabase":
+        return (
+            f'<polygon points="{cx+2},{cy-16} {cx-12},{cy+2} {cx},{cy+2} {cx-2},{cy+16} {cx+12},{cy-2} {cx},{cy-2}" fill="#3ECF8E"/>'
+        )
+    if name == "Kali Linux":
+        return (
+            f'<rect x="{cx-15}" y="{cy-15}" width="30" height="30" rx="6" fill="#268BD2" fill-opacity="0.18" stroke="#268BD2" stroke-width="1.5"/>'
+            f'<text x="{cx}" y="{cy+4}" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="800">&gt;_</text>'
+        )
+    if name == "Arduino":
+        return (
+            f'<circle cx="{cx-7}" cy="{cy}" r="7.5" stroke="#00979D" stroke-width="2.2" fill="none"/>'
+            f'<circle cx="{cx+7}" cy="{cy}" r="7.5" stroke="#00979D" stroke-width="2.2" fill="none"/>'
+            f'<path d="M{cx-9} {cy}H{cx-5}M{cx+5} {cy}H{cx+9}M{cx+7} {cy-2}V{cy+2}" stroke="#00979D" stroke-width="1.6"/>'
+        )
+    if name == "Tailwind":
+        return (
+            f'<path d="M{cx-14} {cy-3}C{cx-11} {cy-10} {cx-4} {cy-10} {cx} {cy-3}C{cx+4} {cy+4} {cx+11} {cy+4} {cx+14} {cy-3}" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+            f'<path d="M{cx-14} {cy+6}C{cx-11} {cy-1} {cx-4} {cy-1} {cx} {cy+6}C{cx+4} {cy+13} {cx+11} {cy+13} {cx+14} {cy+6}" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+        )
+    if name == "Git":
+        return (
+            f'<rect x="{cx-11}" y="{cy-11}" width="22" height="22" rx="4" fill="#F05032" transform="rotate(45 {cx} {cy})"/>'
+            f'<circle cx="{cx}" cy="{cy-5}" r="2.2" fill="#FFFFFF"/>'
+            f'<circle cx="{cx}" cy="{cy+5}" r="2.2" fill="#FFFFFF"/>'
+            f'<circle cx="{cx+5}" cy="{cy}" r="2.2" fill="#FFFFFF"/>'
+            f'<line x1="{cx}" y1="{cy-5}" x2="{cx}" y2="{cy+5}" stroke="#FFFFFF" stroke-width="1.8"/>'
+        )
+    # Docker
+    return (
+        f'<rect x="{cx-13}" y="{cy-2}" width="26" height="11" rx="3" fill="#2496ED"/>'
+        f'<rect x="{cx-9}" y="{cy-7}" width="4" height="4" fill="#2496ED"/>'
+        f'<rect x="{cx-4}" y="{cy-7}" width="4" height="4" fill="#2496ED"/>'
+        f'<rect x="{cx+1}" y="{cy-7}" width="4" height="4" fill="#2496ED"/>'
+        f'<rect x="{cx-4}" y="{cy-12}" width="4" height="4" fill="#2496ED"/>'
+    )
+
+
 def build_stack_svg(mode: str):
     t = THEMES[mode]
+    stack_list = [
+        "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python", "C++",
+        "MySQL", "Supabase", "Kali Linux", "Arduino", "Tailwind", "Git", "Docker",
+    ]
     items = []
-    for i, (label, color, glyph) in enumerate(CONFIG["stack"]):
+    for i, label in enumerate(stack_list):
         col = i % 7
         row = i // 7
         cx = 64 + col * 120
         cy = 68 + row * 78
-        fg = t["nextjs_fg"] if label == "Next.js" else color
         delay = round(i * 0.04, 2)
+        icon_svg = render_stack_icon(label, cx, cy, t["mono"])
         items.append(f"""
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="{delay}s" fill="freeze"/>
-    <rect x="{cx - 17}" y="{cy - 17}" width="34" height="34" rx="7" fill="{fg}" fill-opacity="0.14"/>
-    <text x="{cx}" y="{cy + 5}" text-anchor="middle" fill="{fg}" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">{glyph}</text>
-    <text x="{cx}" y="{cy + 34}" text-anchor="middle" fill="{t['text_sub']}" font-family="'JetBrains Mono', monospace" font-size="11">{label}</text>
+    {icon_svg}
+    <text x="{cx}" y="{cy + 34}" text-anchor="middle" fill="{t['text_sub']}" font-family="monospace" font-size="11">{label}</text>
   </g>""")
 
     svg = f"""<svg width="860" height="205" viewBox="0 0 860 205" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
-  <text x="34" y="23" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700">stack</text>
-  <text x="92" y="23" fill="{t['text_muted']}" font-family="'JetBrains Mono', monospace" font-size="12">ls ~/stack -la</text>
+  <text x="34" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">stack</text>
+  <text x="92" y="23" fill="{t['text_muted']}" font-family="monospace" font-size="12">ls ~/stack -la</text>
   {"".join(items)}
 </svg>"""
     with open(f"assets/stack-{mode}.svg", "w") as f:
@@ -209,11 +280,11 @@ def build_stats_svg(stats: dict, mode: str):
     t = THEMES[mode]
 
     cols_meta = [
-        ("commits", stats["commits"], max(1200, stats["commits"])),
-        ("PRs", stats["prs"], max(100, stats["prs"])),
+        ("commits", stats["commits"], max(100, stats["commits"])),
+        ("PRs", stats["prs"], max(80, stats["prs"])),
         ("issues", stats["issues"], max(100, stats["issues"])),
-        ("stars", stats["stars"], max(350, stats["stars"])),
-        ("repos", stats["repos"], max(100, stats["repos"])),
+        ("stars", stats["stars"], max(50, stats["stars"])),
+        ("repos", stats["repos"], max(40, stats["repos"])),
     ]
     bars = []
     for idx, (lbl, val, cap) in enumerate(cols_meta):
@@ -233,10 +304,10 @@ def build_stats_svg(stats: dict, mode: str):
         val_str = f"{val:,}"
         top_y = 178 - filled * 11 - 2
         bars.append(
-            f'<text x="{bx + 24}" y="{top_y}" text-anchor="middle" fill="{t["text_main"]}" font-family="\'JetBrains Mono\', monospace" font-size="12" font-weight="700">{val_str}</text>'
+            f'<text x="{bx + 24}" y="{top_y}" text-anchor="middle" fill="{t["text_main"]}" font-family="monospace" font-size="12" font-weight="700">{val_str}</text>'
         )
         bars.append(
-            f'<text x="{bx + 24}" y="204" text-anchor="middle" fill="{t["text_sub"]}" font-family="\'JetBrains Mono\', monospace" font-size="11">{lbl}</text>'
+            f'<text x="{bx + 24}" y="204" text-anchor="middle" fill="{t["text_sub"]}" font-family="monospace" font-size="11">{lbl}</text>'
         )
 
     waffle_colors = []
@@ -259,14 +330,14 @@ def build_stats_svg(stats: dict, mode: str):
         ly = 82 + idx * 24
         legend.append(f'<circle cx="{lx}" cy="{ly - 4}" r="3.5" fill="{t["waffle"][idx]}"/>')
         legend.append(
-            f'<text x="{lx + 10}" y="{ly}" fill="{t["text_sub"]}" font-family="\'JetBrains Mono\', monospace" font-size="11">{lang} {pct}%</text>'
+            f'<text x="{lx + 10}" y="{ly}" fill="{t["text_sub"]}" font-family="monospace" font-size="11">{lang} {pct}%</text>'
         )
 
     svg = f"""<svg width="860" height="220" viewBox="0 0 860 220" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
-  <text x="34" y="23" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700">stats</text>
+  <text x="34" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">stats</text>
   <rect x="445" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
-  <text x="463" y="23" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700">languages</text>
+  <text x="463" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">languages</text>
   {"".join(bars)}
   {"".join(waffle)}
   {"".join(legend)}
@@ -281,13 +352,13 @@ def build_streak_svg(stats: dict, mode: str):
     for i, m in enumerate(stats["months"]):
         mx = 44 + i * 56
         months_svg.append(
-            f'<text x="{mx}" y="48" fill="{t["text_muted"]}" font-family="\'JetBrains Mono\', monospace" font-size="10">{m}</text>'
+            f'<text x="{mx}" y="48" fill="{t["text_muted"]}" font-family="monospace" font-size="10">{m}</text>'
         )
 
     days_svg = [
-        f'<text x="16" y="72" fill="{t["text_muted"]}" font-family="\'JetBrains Mono\', monospace" font-size="9.5">Mon</text>',
-        f'<text x="16" y="98" fill="{t["text_muted"]}" font-family="\'JetBrains Mono\', monospace" font-size="9.5">Wed</text>',
-        f'<text x="16" y="124" fill="{t["text_muted"]}" font-family="\'JetBrains Mono\', monospace" font-size="9.5">Fri</text>',
+        f'<text x="16" y="72" fill="{t["text_muted"]}" font-family="monospace" font-size="9.5">Mon</text>',
+        f'<text x="16" y="98" fill="{t["text_muted"]}" font-family="monospace" font-size="9.5">Wed</text>',
+        f'<text x="16" y="124" fill="{t["text_muted"]}" font-family="monospace" font-size="9.5">Fri</text>',
     ]
 
     cells = []
@@ -308,17 +379,17 @@ def build_streak_svg(stats: dict, mode: str):
     total_str = f"{stats['total_contribs']:,}"
     svg = f"""<svg width="860" height="165" viewBox="0 0 860 165" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="12" width="10" height="10" rx="2" fill="{t['accent']}"/>
-  <text x="34" y="21" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700">streak</text>
+  <text x="34" y="21" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">streak</text>
   {"".join(months_svg)}
   {"".join(days_svg)}
   {"".join(cells)}
   {streak_box}
-  <text x="735" y="72" fill="{t['accent']}" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="800">{total_str}</text>
-  <text x="735" y="86" fill="{t['text_muted']}" font-family="'JetBrains Mono', monospace" font-size="10">total contributions</text>
-  <text x="735" y="110" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">{stats['current_streak']} days</text>
-  <text x="735" y="123" fill="{t['text_muted']}" font-family="'JetBrains Mono', monospace" font-size="10">current streak</text>
-  <text x="735" y="144" fill="{t['text_main']}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">{stats['longest_streak']} days</text>
-  <text x="735" y="157" fill="{t['text_muted']}" font-family="'JetBrains Mono', monospace" font-size="10">longest streak</text>
+  <text x="735" y="72" fill="{t['accent']}" font-family="monospace" font-size="17" font-weight="800">{total_str}</text>
+  <text x="735" y="86" fill="{t['text_muted']}" font-family="monospace" font-size="10">total contributions</text>
+  <text x="735" y="110" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{stats['current_streak']} days</text>
+  <text x="735" y="123" fill="{t['text_muted']}" font-family="monospace" font-size="10">current streak</text>
+  <text x="735" y="144" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{stats['longest_streak']} days</text>
+  <text x="735" y="157" fill="{t['text_muted']}" font-family="monospace" font-size="10">longest streak</text>
 </svg>"""
     with open(f"assets/streak-{mode}.svg", "w") as f:
         f.write(svg)
@@ -337,8 +408,8 @@ def build_footer_svg(mode: str):
         )
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     svg = f"""<svg width="860" height="58" viewBox="0 0 860 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <text x="16" y="20" fill="{t['accent']}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">$ git push origin main</text>
-  <text x="195" y="20" fill="{t['text_muted']}" font-family="'JetBrains Mono', monospace" font-size="11.5">Writing objects: 100% (51/51), synced {ts}</text>
+  <text x="16" y="20" fill="{t['accent']}" font-family="monospace" font-size="12" font-weight="700">$ git push origin main</text>
+  <text x="195" y="20" fill="{t['text_muted']}" font-family="monospace" font-size="11.5">Writing objects: 100% (51/51), synced {ts}</text>
   {"".join(blocks)}
 </svg>"""
     with open(f"assets/footer-{mode}.svg", "w") as f:
@@ -359,7 +430,7 @@ def build_readme():
 
     social_badges = " &nbsp; ".join(
         [
-            f'<a href="{url}"><img src="https://img.shields.io/badge/{label.replace(" ", "%20")}-11161f?style=for-the-badge&logoColor=ff2a3c" alt="{label}" /></a>'
+            f'<a href="{url}"><img src="https://img.shields.io/badge/{label.replace(" ", "%20")}-11161f?style=for-the-badge&amp;logoColor=ff2a3c" alt="{label}" /></a>'
             for label, url in CONFIG["socials"]
         ]
     )
@@ -399,4 +470,4 @@ if __name__ == "__main__":
         build_streak_svg(data, theme_mode)
         build_footer_svg(theme_mode)
     build_readme()
-    print("✅ Generated dark + light stack, stats, streak & footer SVGs.")
+    print("Generated dark + light stack, stats, streak & footer SVGs.")
