@@ -18,7 +18,7 @@
 
 <br/>
 
-<a href="https://github.com/noelvmathews"><img src="https://img.shields.io/badge/GitHub-11161f?style=for-the-badge&logoColor=ff2a3c" alt="GitHub" /></a> &nbsp; <a href="https://codekootu.codes"><img src="https://img.shields.io/badge/Code%20Kootu-11161f?style=for-the-badge&logoColor=ff2a3c" alt="Code Kootu" /></a> &nbsp; <a href="https://linkedin.com"><img src="https://img.shields.io/badge/LinkedIn-11161f?style=for-the-badge&logoColor=ff2a3c" alt="LinkedIn" /></a> &nbsp; <a href="https://codeforces.com"><img src="https://img.shields.io/badge/Codeforces-11161f?style=for-the-badge&logoColor=ff2a3c" alt="Codeforces" /></a>
+<a href="https://github.com/noelvmathews"><img src="https://img.shields.io/badge/GitHub-11161f?style=for-the-badge&amp;logoColor=ff2a3c" alt="GitHub" /></a> &nbsp; <a href="https://codekootu.codes"><img src="https://img.shields.io/badge/Code%20Kootu-11161f?style=for-the-badge&amp;logoColor=ff2a3c" alt="Code Kootu" /></a> &nbsp; <a href="https://linkedin.com"><img src="https://img.shields.io/badge/LinkedIn-11161f?style=for-the-badge&amp;logoColor=ff2a3c" alt="LinkedIn" /></a> &nbsp; <a href="https://codeforces.com"><img src="https://img.shields.io/badge/Codeforces-11161f?style=for-the-badge&amp;logoColor=ff2a3c" alt="Codeforces" /></a>
 
 <br/><br/>
 

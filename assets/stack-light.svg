@@ -1,90 +1,76 @@
 <svg width="860" height="205" viewBox="0 0 860 205" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="14" width="10" height="10" rx="2" fill="#d91c2e"/>
-  <text x="34" y="23" fill="#1f2328" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="700">stack</text>
-  <text x="92" y="23" fill="#818b98" font-family="'JetBrains Mono', monospace" font-size="12">ls ~/stack -la</text>
+  <text x="34" y="23" fill="#1f2328" font-family="monospace" font-size="13.5" font-weight="700">stack</text>
+  <text x="92" y="23" fill="#818b98" font-family="monospace" font-size="12">ls ~/stack -la</text>
   
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.0s" fill="freeze"/>
-    <rect x="47" y="51" width="34" height="34" rx="7" fill="#F7DF1E" fill-opacity="0.14"/>
-    <text x="64" y="73" text-anchor="middle" fill="#F7DF1E" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">JS</text>
-    <text x="64" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">JavaScript</text>
+    <rect x="48" y="52" width="32" height="32" rx="5" fill="#F7DF1E"/><text x="66" y="78" text-anchor="middle" fill="#000000" font-family="sans-serif" font-size="15" font-weight="900">JS</text>
+    <text x="64" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">JavaScript</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.04s" fill="freeze"/>
-    <rect x="167" y="51" width="34" height="34" rx="7" fill="#3178C6" fill-opacity="0.14"/>
-    <text x="184" y="73" text-anchor="middle" fill="#3178C6" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">TS</text>
-    <text x="184" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">TypeScript</text>
+    <rect x="168" y="52" width="32" height="32" rx="5" fill="#3178C6"/><text x="185" y="78" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="900">TS</text>
+    <text x="184" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">TypeScript</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.08s" fill="freeze"/>
-    <rect x="287" y="51" width="34" height="34" rx="7" fill="#61DAFB" fill-opacity="0.14"/>
-    <text x="304" y="73" text-anchor="middle" fill="#61DAFB" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">⚛</text>
-    <text x="304" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">React</text>
+    <circle cx="304" cy="68" r="3" fill="#61DAFB"/><ellipse cx="304" cy="68" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none"/><ellipse cx="304" cy="68" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(60 304 68)"/><ellipse cx="304" cy="68" rx="15" ry="6" stroke="#61DAFB" stroke-width="1.6" fill="none" transform="rotate(120 304 68)"/>
+    <text x="304" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">React</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.12s" fill="freeze"/>
-    <rect x="407" y="51" width="34" height="34" rx="7" fill="#1f2328" fill-opacity="0.14"/>
-    <text x="424" y="73" text-anchor="middle" fill="#1f2328" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">N</text>
-    <text x="424" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Next.js</text>
+    <circle cx="424" cy="68" r="16" stroke="#1f2328" stroke-width="1.8" fill="none"/><path d="M418 75V61L431 77M430 61V70" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+    <text x="424" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Next.js</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.16s" fill="freeze"/>
-    <rect x="527" y="51" width="34" height="34" rx="7" fill="#339933" fill-opacity="0.14"/>
-    <text x="544" y="73" text-anchor="middle" fill="#339933" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">⬢</text>
-    <text x="544" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Node.js</text>
+    <polygon points="544,51 559,60 559,76 544,85 529,76 529,60" fill="#339933"/><text x="544" y="72" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="10" font-weight="800">JS</text>
+    <text x="544" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Node.js</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.2s" fill="freeze"/>
-    <rect x="647" y="51" width="34" height="34" rx="7" fill="#3776AB" fill-opacity="0.14"/>
-    <text x="664" y="73" text-anchor="middle" fill="#3776AB" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">PY</text>
-    <text x="664" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Python</text>
+    <rect x="651" y="54" width="18" height="14" rx="5" fill="#3776AB"/><rect x="659" y="68" width="18" height="14" rx="5" fill="#FFD43B"/><circle cx="657" cy="59" r="1.5" fill="#FFFFFF"/><circle cx="671" cy="77" r="1.5" fill="#3776AB"/>
+    <text x="664" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Python</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.24s" fill="freeze"/>
-    <rect x="767" y="51" width="34" height="34" rx="7" fill="#00599C" fill-opacity="0.14"/>
-    <text x="784" y="73" text-anchor="middle" fill="#00599C" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">C++</text>
-    <text x="784" y="102" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">C++</text>
+    <polygon points="784,51 799,60 799,76 784,85 769,76 769,60" fill="#00599C"/><text x="784" y="72" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="800">C++</text>
+    <text x="784" y="102" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">C++</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.28s" fill="freeze"/>
-    <rect x="47" y="129" width="34" height="34" rx="7" fill="#4479A1" fill-opacity="0.14"/>
-    <text x="64" y="151" text-anchor="middle" fill="#4479A1" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">SQL</text>
-    <text x="64" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">MySQL</text>
+    <ellipse cx="64" cy="137" rx="13" ry="5" stroke="#4479A1" stroke-width="1.8" fill="none"/><path d="M51 137V155C51 158 77 158 77 155V137" stroke="#4479A1" stroke-width="1.8" fill="none"/><path d="M51 146C51 149 77 149 77 146" stroke="#F29111" stroke-width="1.8" fill="none"/>
+    <text x="64" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">MySQL</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.32s" fill="freeze"/>
-    <rect x="167" y="129" width="34" height="34" rx="7" fill="#3ECF8E" fill-opacity="0.14"/>
-    <text x="184" y="151" text-anchor="middle" fill="#3ECF8E" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">⚡</text>
-    <text x="184" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Supabase</text>
+    <polygon points="186,130 172,148 184,148 182,162 196,144 184,144" fill="#3ECF8E"/>
+    <text x="184" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Supabase</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.36s" fill="freeze"/>
-    <rect x="287" y="129" width="34" height="34" rx="7" fill="#557C94" fill-opacity="0.14"/>
-    <text x="304" y="151" text-anchor="middle" fill="#557C94" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">🐉</text>
-    <text x="304" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Kali Linux</text>
+    <rect x="289" y="131" width="30" height="30" rx="6" fill="#268BD2" fill-opacity="0.18" stroke="#268BD2" stroke-width="1.5"/><text x="304" y="150" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="800">&gt;_</text>
+    <text x="304" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Kali Linux</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.4s" fill="freeze"/>
-    <rect x="407" y="129" width="34" height="34" rx="7" fill="#00979D" fill-opacity="0.14"/>
-    <text x="424" y="151" text-anchor="middle" fill="#00979D" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">∞</text>
-    <text x="424" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Arduino</text>
+    <circle cx="417" cy="146" r="7.5" stroke="#00979D" stroke-width="2.2" fill="none"/><circle cx="431" cy="146" r="7.5" stroke="#00979D" stroke-width="2.2" fill="none"/><path d="M415 146H419M429 146H433M431 144V148" stroke="#00979D" stroke-width="1.6"/>
+    <text x="424" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Arduino</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.44s" fill="freeze"/>
-    <rect x="527" y="129" width="34" height="34" rx="7" fill="#06B6D4" fill-opacity="0.14"/>
-    <text x="544" y="151" text-anchor="middle" fill="#06B6D4" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">〰</text>
-    <text x="544" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Tailwind</text>
+    <path d="M530 143C533 136 540 136 544 143C548 150 555 150 558 143" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M530 152C533 145 540 145 544 152C548 159 555 159 558 152" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <text x="544" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Tailwind</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.48s" fill="freeze"/>
-    <rect x="647" y="129" width="34" height="34" rx="7" fill="#F05032" fill-opacity="0.14"/>
-    <text x="664" y="151" text-anchor="middle" fill="#F05032" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">⎇</text>
-    <text x="664" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Git</text>
+    <rect x="653" y="135" width="22" height="22" rx="4" fill="#F05032" transform="rotate(45 664 146)"/><circle cx="664" cy="141" r="2.2" fill="#FFFFFF"/><circle cx="664" cy="151" r="2.2" fill="#FFFFFF"/><circle cx="669" cy="146" r="2.2" fill="#FFFFFF"/><line x1="664" y1="141" x2="664" y2="151" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="664" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Git</text>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="0.52s" fill="freeze"/>
-    <rect x="767" y="129" width="34" height="34" rx="7" fill="#2496ED" fill-opacity="0.14"/>
-    <text x="784" y="151" text-anchor="middle" fill="#2496ED" font-family="'JetBrains Mono', sans-serif" font-size="13" font-weight="800">🐳</text>
-    <text x="784" y="180" text-anchor="middle" fill="#59636e" font-family="'JetBrains Mono', monospace" font-size="11">Docker</text>
+    <rect x="771" y="144" width="26" height="11" rx="3" fill="#2496ED"/><rect x="775" y="139" width="4" height="4" fill="#2496ED"/><rect x="780" y="139" width="4" height="4" fill="#2496ED"/><rect x="785" y="139" width="4" height="4" fill="#2496ED"/><rect x="780" y="134" width="4" height="4" fill="#2496ED"/>
+    <text x="784" y="180" text-anchor="middle" fill="#59636e" font-family="monospace" font-size="11">Docker</text>
   </g>
 </svg>
