@@ -1,0 +1,111 @@
+{
+  "login": "noelvmathews",
+  "name": "Noel Varghese Mathews",
+  "tagline": "Systems Architect & Full-Stack Developer \u2022 Founder @ Code Kootu",
+  "location": "Aluva / Kochi, India",
+  "about": [
+    "architecting Life OS \u2014 unified Next.js & Supabase personal dashboard",
+    "leading Code Kootu across software, cybersecurity, electronics & VLSI wings",
+    "building Orthos \u2014 interactive 2D/3D engineering graphics visualizer",
+    "engineering VOIDFLOW \u2014 smart-city flood prevention & drainage telemetry",
+    "B.Tech CSE (Elevate) @ MITS Kochi | C++, Python, Web & Embedded Systems"
+  ],
+  "skills": [
+    [
+      "PYTHON",
+      "Python"
+    ],
+    [
+      "CPP",
+      "C++"
+    ],
+    [
+      "TS",
+      "TypeScript"
+    ],
+    [
+      "JS",
+      "JavaScript"
+    ],
+    [
+      "NEXT",
+      "Next.js"
+    ],
+    [
+      "NODE",
+      "Node.js"
+    ],
+    [
+      "SQL",
+      "SQL / MySQL"
+    ],
+    [
+      "SUPA",
+      "Supabase"
+    ],
+    [
+      "LINUX",
+      "Linux"
+    ],
+    [
+      "KALI",
+      "Kali Linux"
+    ],
+    [
+      "ARDUINO",
+      "Arduino / ESP32"
+    ],
+    [
+      "GIT",
+      "Git"
+    ],
+    [
+      "DOCKER",
+      "Docker"
+    ]
+  ],
+  "projects": [
+    {
+      "name": "LIFE OS",
+      "slug": "life-os",
+      "description": "A personal dashboard connecting academics, calendar, expenses and everyday systems.",
+      "stack": "Next.js \u00b7 TypeScript \u00b7 Supabase"
+    },
+    {
+      "name": "ORTHOS",
+      "slug": "orthos",
+      "description": "Interactive 2D orthographic projection and 3D engineering graphics visualizer.",
+      "stack": "TypeScript \u00b7 Three.js"
+    },
+    {
+      "name": "VOIDFLOW",
+      "slug": "voidflow",
+      "description": "Smart-city flood prevention concept with sensing and automated drainage redirection.",
+      "stack": "Python \u00b7 C++ \u00b7 IoT"
+    },
+    {
+      "name": "CODE KOOTU",
+      "slug": "codekootu",
+      "description": "Platform and digital home for a student-led technology collective.",
+      "stack": "Next.js \u00b7 Tailwind \u00b7 Node.js"
+    }
+  ],
+  "socials": [
+    {
+      "label": "GITHUB",
+      "url": "https://github.com/noelvmathews"
+    },
+    {
+      "label": "LINKEDIN",
+      "url": "https://www.linkedin.com/in/noelvmathews/"
+    },
+    {
+      "label": "CODE KOOTU",
+      "url": "https://codekootu.codes"
+    },
+    {
+      "label": "CODEFORCES",
+      "url": "https://codeforces.com/profile/noelvmathews"
+    }
+  ]
+}

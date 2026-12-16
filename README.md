@@ -1,75 +1,95 @@
-<!--
-  psst. you read the source. nice.
-  there are two secrets on this page: one hides in the opening title (blink and it's gone),
-  the other waits after the credits. 
-  -- noel
--->
+<div align="center">
+
+<img src="assets/terminal.svg" width="100%" alt="NOEL — crimson pixel-grid terminal profile banner" />
+
+[![GitHub](https://img.shields.io/badge/GITHUB-09090B?style=for-the-badge&logo=github&logoColor=FF2A3C)](https://github.com/noelvmathews)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-09090B?style=for-the-badge&logo=linkedin&logoColor=FF2A3C)](https://www.linkedin.com/in/noelvmathews/)
+[![Code Kootu](https://img.shields.io/badge/CODE_KOOTU-09090B?style=for-the-badge&logo=gitbook&logoColor=FF2A3C)](https://codekootu.codes)
+[![Codeforces](https://img.shields.io/badge/CODEFORCES-09090B?style=for-the-badge&logo=codeforces&logoColor=FF2A3C)](https://codeforces.com/profile/noelvmathews)
+
+</div>
+
+```text
+┌──[ noelvmathews@github ]───────────────────────────────────────────────┐
+│  NAME      Noel Varghese Mathews                                      │
+│  ROLE      Systems Architect & Full-Stack Developer                   │
+│  BUILDING  Code Kootu                                                  │
+│  BASE      Aluva / Kochi, India                                        │
+└───────────────────────────────────────────────────────────────────────┘
+```
+
+## `~/about`
+
+```bash
+$ git log --graph --oneline --decorate
+* 9f8a21c (HEAD -> main) architecting Life OS — unified Next.js & Supabase personal dashboard
+* 7c4e109 leading Code Kootu across software, cybersecurity, electronics & VLSI wings
+* 5b1d84a building Orthos — interactive 2D/3D engineering graphics visualizer
+* 3a9c602 engineering VOIDFLOW — smart-city flood prevention & drainage telemetry
+* 1e0f411 init: B.Tech CSE (Elevate) @ MITS Kochi | C++, Python, Web & Embedded Systems
+```
+
+## `~/toolchain`
+
+<img src="assets/skills-grid.svg" width="100%" alt="Pixel-grid technology badges: Python, C++, TypeScript, JavaScript, Next.js, Node.js, SQL, Supabase, Linux, Kali Linux, Arduino, ESP32, Git and Docker." />
+
+## `~/projects`
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [01 / LIFE OS](https://github.com/noelvmathews/life-os)
+
+A personal dashboard connecting academics, calendar, expenses and everyday systems.
+
+`Next.js` `TypeScript` `Supabase`
+
+</td>
+<td width="50%" valign="top">
+
+### [02 / ORTHOS](https://github.com/noelvmathews/orthos)
+
+Interactive 2D orthographic projection and 3D engineering graphics visualizer.
+
+`TypeScript` `Three.js`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [03 / VOIDFLOW](https://github.com/noelvmathews/voidflow)
+
+Smart-city flood prevention concept with sensing and automated drainage redirection.
+
+`Python` `C++` `IoT`
+
+</td>
+<td width="50%" valign="top">
+
+### [04 / CODE KOOTU](https://codekootu.codes)
+
+Platform and digital home for a student-led technology collective.
+
+`Next.js` `Tailwind CSS` `Node.js`
+
+</td>
+</tr>
+</table>
+
+## `~/github --stats`
+
+<img src="assets/github-stats.svg" width="100%" alt="Automatically refreshed GitHub profile statistics." />
+
+## `~/activity --heatmap`
+
+<img src="assets/activity.svg" width="100%" alt="GitHub contribution activity over the last 12 months." />
 
 <div align="center">
 
-<a href="https://noelvmathews.github.io/aboutme/"><img src="assets/hero.svg" width="720" alt="Noel Mathews. Founder of CodeKootu. Backend, security and machine learning." /></a>
-
-<br/>
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-12000A?style=flat-square&labelColor=12000A&logo=safari&logoColor=FF2D3F)](https://noelvmathews.github.io/aboutme/)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-12000A?style=flat-square&labelColor=12000A&logo=linkedin&logoColor=FF2D3F)](https://www.linkedin.com/in/noelvmathews/)
-[![Codeforces](https://img.shields.io/badge/CODEFORCES-12000A?style=flat-square&labelColor=12000A&logo=codeforces&logoColor=FF2D3F)](https://codeforces.com/profile/noelvmathews)
-[![CodeKootu](https://img.shields.io/badge/CODEKOOTU-12000A?style=flat-square&labelColor=12000A&logo=gitbook&logoColor=FF2D3F)](https://codekootu.codes)
-[![Email](https://img.shields.io/badge/EMAIL-E10D1F?style=flat-square&labelColor=12000A&logo=gmail&logoColor=FFFFFF)](mailto:noelvmathews@gmail.com)
-
-<br/>
-
-<img src="assets/numbers.svg" width="600" alt="The numbers: 20 plus team members led at CodeKootu, 7 projects, 7 languages, first place at CONVERGE." />
-
-<br/>
-
-<img src="assets/synopsis.svg" width="600" alt="Synopsis: a computer science student at MITS Kochi who builds backend systems, learns security and leads a team of twenty." />
-
-<br/>
-
-<img src="assets/ensemble.svg" width="600" alt="CodeKootu: Noel founded a student tech collective of 20 plus builders. MAKTAB prototype, official website, DNS and email infrastructure." />
-
-<br/>
-
-<img src="assets/projects.svg" width="600" alt="Selected work: Build-The-Internet, Cinema Ticketing System, Autonomous Drone Navigation, Lifestyle Health Risk ML, VOIDFLOW, MAKTAB, CodeKootu Infrastructure." />
-
-<br/>
-
-<img src="assets/toolkit.svg" width="600" alt="Toolkit. Languages: Python, Go, C++, JavaScript, HTML and CSS, Shell, MySQL. Tools: OpenAPI, Streamlit, Ollama, Kali Linux, Burp Suite, Arduino, GitHub, VS Code, Cline, DaVinci Resolve, Codeforces." />
-
-<br/>
-
-<img src="assets/credits.svg" width="600" alt="End credits of interests: systems, backend, security, machine learning, hardware, cars, film, competition, community." />
-
-<br/>
-
-<img src="assets/github-stats.svg" width="600" alt="Live GitHub stats: repositories, followers, stars, commits, pull requests, streaks and top languages." />
-
-<br/>
-
-<img src="assets/activity.svg" width="600" alt="Contribution activity over the last 12 months." />
-
-<br/>
-
-**[ALL REPOSITORIES ↗](https://github.com/noelvmathews?tab=repositories)** &nbsp;·&nbsp; **[FULL PORTFOLIO ↗](https://noelvmathews.github.io/aboutme/)**
-
-<br/><br/>
-
-<a href="mailto:noelvmathews@gmail.com"><img src="assets/footer.svg" width="600" alt="To be continued. Let's make something together. noelvmathews@gmail.com" /></a>
-
-<br/>
-
-<details>
-<summary><b>▶ POST-CREDITS SCENE</b> &nbsp;<sub>(click. you stayed, so you earned it)</sub></summary>
-
-<br/>
-
-<img src="assets/postcredits.svg" width="600" alt="Post-credits terminal: whoami, noel, founder, builder, breaker of things. Open to internships, collaborations and good conversations. noelvmathews@gmail.com" />
-
-<br/>
-
-**[✉ say hello](mailto:noelvmathews@gmail.com)**
-
-</details>
+```text
+[ END OF FILE ]  //  BUILT WITH CURIOSITY, COMMITTED WITH INTENT
+```
 
 </div>
