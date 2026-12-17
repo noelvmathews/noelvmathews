@@ -6,6 +6,11 @@
   <img src="./assets/hero-dark.svg" width="100%" alt="hero" />
 </picture>
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
+  <img src="./assets/about-dark.svg" width="100%" alt="about" />
+</picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
   <img src="./assets/stack-dark.svg" width="100%" alt="stack" />
@@ -19,6 +24,11 @@
   <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg" />
   <img src="./assets/streak-dark.svg" width="100%" alt="streak" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
+  <img src="./assets/projects-dark.svg" width="100%" alt="projects" />
 </picture>
 
 <br/>
