@@ -1,16 +1,26 @@
 import os
+import math
 import json
 import urllib.request
 from datetime import datetime, timezone
+from PIL import Image, ImageOps, ImageEnhance
 
 # ==============================================================================
-# NOEL VARGHESE MATHEWS — CONTRIBUTION-SQUARE MATRIX (STACK, STATS, STREAK ONLY)
-# Zero external dependencies • Valid XML-escaped SVGs • Dark & Light Modes
+# NOEL VARGHESE MATHEWS — CONTRIBUTION-SQUARE MATRIX
+# Sections: HERO (photo mosaic + NOEL) • STACK • STATS • STREAK • FOOTER
 # ==============================================================================
 
 CONFIG = {
     "username": os.getenv("GITHUB_USERNAME", "noelvmathews"),
     "token": os.getenv("GITHUB_TOKEN", ""),
+    "hero_name": "NOEL",
+    "subtitle": "Systems Architect &amp; Full-Stack Developer • Founder @ Code Kootu",
+    "location": "Aluva / Kochi, India",
+    "avatar_candidates": [
+        "assets/noel-hero.png",
+        "assets/noel-crimson-pixel.png",
+        "avatar.png",
+    ],
     "socials": [
         ("GitHub", "https://github.com/noelvmathews"),
         ("Code Kootu", "https://codekootu.codes"),
@@ -42,9 +52,15 @@ THEMES = {
     },
 }
 
+PIXEL_FONT = {
+    "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+}
+
 
 def fetch_github_data(username: str, token: str) -> dict:
-    """Pulls live GitHub GraphQL stats, languages & 52-week contribution calendar."""
     fallback = {
         "commits": 52,
         "prs": 64,
@@ -160,8 +176,112 @@ def fetch_github_data(username: str, token: str) -> dict:
     return fallback
 
 
+def find_avatar():
+    for path in CONFIG["avatar_candidates"]:
+        if os.path.exists(path):
+            return path
+    return None
+
+
+def render_portrait_matrix(theme: dict, grid: int = 26, cell: int = 6, gap: int = 2) -> str:
+    avatar_file = find_avatar()
+    pixels = None
+    if avatar_file:
+        img = Image.open(avatar_file).convert("L")
+        w, h = img.size
+        side = min(w, h)
+        left = (w - side) // 2
+        top = int((h - side) * 0.25)
+        img = img.crop((left, top, left + side, top + side))
+        img = ImageOps.autocontrast(img, cutoff=3)
+        img = ImageEnhance.Contrast(img).enhance(1.35)
+        img = img.resize((grid, grid), Image.Resampling.LANCZOS)
+        pixels = img.load()
+
+    rects = []
+    ox, oy = 16, 16
+    for y in range(grid):
+        for x in range(grid):
+            if pixels:
+                lum = pixels[x, y]
+                if lum < 35:
+                    lvl = 0
+                elif lum < 85:
+                    lvl = 1
+                elif lum < 140:
+                    lvl = 2
+                elif lum < 195:
+                    lvl = 3
+                else:
+                    lvl = 4
+            else:
+                d = math.hypot(x - grid / 2, y - grid / 2)
+                lvl = 4 if d < 6 else (3 if d < 9 else (2 if d < 11 else 0))
+
+            color = theme["levels"][lvl]
+            px = ox + x * (cell + gap)
+            py = oy + y * (cell + gap)
+            delay = round((x + y) * 0.018, 3)
+            rects.append(
+                f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="1.5" fill="{color}" opacity="0">'
+                f'<animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="{delay}s" fill="freeze"/>'
+                f'</rect>'
+            )
+    return "\n  ".join(rects)
+
+
+def render_pixel_title(word: str, theme: dict, start_x: int = 268, start_y: int = 44, cell: int = 11, gap: int = 3) -> str:
+    rects = []
+    cx = start_x
+    for idx, ch in enumerate(word.upper()):
+        glyph = PIXEL_FONT.get(ch)
+        if not glyph:
+            cx += (cell + gap) * 4
+            continue
+        for r, row in enumerate(glyph):
+            for c, bit in enumerate(row):
+                px = cx + c * (cell + gap)
+                py = start_y + r * (cell + gap)
+                if bit == "1":
+                    delay = round(0.12 + idx * 0.1 + (r + c) * 0.02, 3)
+                    pulse_dur = round(2.6 + ((idx + r + c) % 4) * 0.5, 2)
+                    rects.append(
+                        f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="2" fill="{theme["accent"]}" opacity="0">'
+                        f'<animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="{delay}s" fill="freeze"/>'
+                        f'<animate attributeName="opacity" values="1;0.78;1" dur="{pulse_dur}s" begin="{delay + 0.4}s" repeatCount="indefinite"/>'
+                        f'</rect>'
+                    )
+                else:
+                    rects.append(
+                        f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="2" fill="{theme["grid_empty"]}"/>'
+                    )
+        cx += 6 * (cell + gap)
+    return "\n  ".join(rects)
+
+
+def build_hero_svg(mode: str):
+    t = THEMES[mode]
+    portrait = render_portrait_matrix(t)
+    title = render_pixel_title(CONFIG["hero_name"], t)
+    svg = f"""<svg width="860" height="240" viewBox="0 0 860 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="crimsonHalo-{mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="115" fill="url(#crimsonHalo-{mode})"/>
+  {portrait}
+  {title}
+  <text x="268" y="168" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">{CONFIG['subtitle']}</text>
+  <rect x="268" y="186" width="8" height="8" rx="2" fill="{t['accent']}"/>
+  <text x="283" y="194" fill="{t['text_sub']}" font-family="monospace" font-size="12">{CONFIG['location']}</text>
+</svg>"""
+    with open(f"assets/hero-{mode}.svg", "w") as f:
+        f.write(svg)
+
+
 def render_stack_icon(name: str, cx: int, cy: int, mono: str) -> str:
-    """Returns crisp, valid XML vector graphics for each tech stack item."""
     if name == "JavaScript":
         return (
             f'<rect x="{cx-16}" y="{cy-16}" width="32" height="32" rx="5" fill="#F7DF1E"/>'
@@ -235,7 +355,6 @@ def render_stack_icon(name: str, cx: int, cy: int, mono: str) -> str:
             f'<circle cx="{cx+5}" cy="{cy}" r="2.2" fill="#FFFFFF"/>'
             f'<line x1="{cx}" y1="{cy-5}" x2="{cx}" y2="{cy+5}" stroke="#FFFFFF" stroke-width="1.8"/>'
         )
-    # Docker
     return (
         f'<rect x="{cx-13}" y="{cy-2}" width="26" height="11" rx="3" fill="#2496ED"/>'
         f'<rect x="{cx-9}" y="{cy-7}" width="4" height="4" fill="#2496ED"/>'
@@ -377,6 +496,8 @@ def build_streak_svg(stats: dict, mode: str):
     )
 
     total_str = f"{stats['total_contribs']:,}"
+    cur_label = "1 day" if stats["current_streak"] == 1 else f"{stats['current_streak']} days"
+    long_label = "1 day" if stats["longest_streak"] == 1 else f"{stats['longest_streak']} days"
     svg = f"""<svg width="860" height="165" viewBox="0 0 860 165" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="12" width="10" height="10" rx="2" fill="{t['accent']}"/>
   <text x="34" y="21" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">streak</text>
@@ -386,9 +507,9 @@ def build_streak_svg(stats: dict, mode: str):
   {streak_box}
   <text x="735" y="72" fill="{t['accent']}" font-family="monospace" font-size="17" font-weight="800">{total_str}</text>
   <text x="735" y="86" fill="{t['text_muted']}" font-family="monospace" font-size="10">total contributions</text>
-  <text x="735" y="110" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{stats['current_streak']} days</text>
+  <text x="735" y="110" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{cur_label}</text>
   <text x="735" y="123" fill="{t['text_muted']}" font-family="monospace" font-size="10">current streak</text>
-  <text x="735" y="144" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{stats['longest_streak']} days</text>
+  <text x="735" y="144" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{long_label}</text>
   <text x="735" y="157" fill="{t['text_muted']}" font-family="monospace" font-size="10">longest streak</text>
 </svg>"""
     with open(f"assets/streak-{mode}.svg", "w") as f:
@@ -417,7 +538,7 @@ def build_footer_svg(mode: str):
 
 
 def build_readme():
-    sections = ["stack", "stats", "streak"]
+    sections = ["hero", "stack", "stats", "streak"]
     blocks = []
     for sec in sections:
         blocks.append(
@@ -465,9 +586,10 @@ if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
     data = fetch_github_data(CONFIG["username"], CONFIG["token"])
     for theme_mode in ("dark", "light"):
+        build_hero_svg(theme_mode)
         build_stack_svg(theme_mode)
         build_stats_svg(data, theme_mode)
         build_streak_svg(data, theme_mode)
         build_footer_svg(theme_mode)
     build_readme()
-    print("Generated dark + light stack, stats, streak & footer SVGs.")
+    print("Generated dark + light hero, stack, stats, streak & footer SVGs.")
