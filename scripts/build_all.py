@@ -23,13 +23,10 @@ CONFIG = {
         "avatar.png",
         "avatar.jpg",
     ],
-    "commits": [
-        ("9f8a21c", "(HEAD -&gt; main)", "architecting Life OS — unified Next.js &amp; Supabase personal dashboard"),
-        ("7c4e109", "(code-kootu)", "leading Code Kootu across software, cybersecurity, electronics &amp; VLSI wings"),
-        ("5b1d84a", "(orthos)", "building Orthos — interactive 2D/3D engineering graphics visualizer"),
-        ("3a9c602", "(voidflow)", "engineering VOIDFLOW — smart-city flood prevention &amp; drainage telemetry"),
-        ("1e0f411", "(mits-csb)", "serving as S1 CSB Class Rep &amp; KTU College Union member @ MITS Kochi"),
-        ("0a4d912", "(origin/init)", "init: B.Tech CSE (Elevate) @ MITS Kochi | C++, Python &amp; Embedded Systems"),
+    "about_items": [
+        ("code-kootu", "leading Code Kootu across software, cybersecurity, electronics &amp; VLSI wings"),
+        ("orthos", "building Orthos — interactive 2D/3D engineering graphics visualizer"),
+        ("voidflow", "engineering VOIDFLOW — smart-city flood prevention &amp; drainage telemetry"),
     ],
     "projects": [
         {
@@ -338,12 +335,12 @@ def build_hero_svg(mode: str):
 def build_about_svg(mode: str):
     t = THEMES[mode]
     rows = []
-    for i, (sha, branch, msg) in enumerate(CONFIG["commits"]):
-        y = 58 + i * 32
+    for i, (tag, msg) in enumerate(CONFIG["about_items"]):
+        y = 58 + i * 36
         delay = round(0.08 * i, 2)
         connector = (
-            f'<line x1="21" y1="{y + 6}" x2="21" y2="{y + 32}" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="1.5"/>'
-            if i < len(CONFIG["commits"]) - 1
+            f'<line x1="21" y1="{y + 6}" x2="21" y2="{y + 36}" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="1.5"/>'
+            if i < len(CONFIG["about_items"]) - 1
             else ""
         )
         rows.append(f"""
@@ -351,15 +348,14 @@ def build_about_svg(mode: str):
     <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="{delay}s" fill="freeze"/>
     {connector}
     <rect x="16" y="{y - 5}" width="10" height="10" rx="2" fill="{t['accent']}"/>
-    <text x="38" y="{y + 4}" fill="{t['accent']}" font-family="monospace" font-size="12" font-weight="700">{sha}</text>
-    <text x="100" y="{y + 4}" fill="{t['accent_soft']}" font-family="monospace" font-size="11.5">{branch}</text>
-    <text x="216" y="{y + 4}" fill="{t['text_main']}" font-family="monospace" font-size="12">{msg}</text>
+    <text x="38" y="{y + 4}" fill="{t['accent']}" font-family="monospace" font-size="12" font-weight="700">{tag}</text>
+    <text x="148" y="{y + 4}" fill="{t['text_main']}" font-family="monospace" font-size="12">{msg}</text>
   </g>""")
 
-    svg = f"""<svg width="860" height="255" viewBox="0 0 860 255" fill="none" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg width="860" height="170" viewBox="0 0 860 170" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect x="16" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
   <text x="34" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">about</text>
-  <text x="92" y="23" fill="{t['text_muted']}" font-family="monospace" font-size="12">git log --graph</text>
+  <text x="92" y="23" fill="{t['text_muted']}" font-family="monospace" font-size="12">currently building</text>
   {"".join(rows)}
 </svg>"""
     with open(f"assets/about-{mode}.svg", "w") as f:
