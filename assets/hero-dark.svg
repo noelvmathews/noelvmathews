@@ -822,7 +822,7 @@
   <rect x="548" y="128" width="11" height="11" rx="2" fill="#ff2a3c" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="0.58s" fill="freeze"/><animate attributeName="opacity" values="1;0.78;1" dur="4.1s" begin="0.98s" repeatCount="indefinite"/></rect>
   <rect x="562" y="128" width="11" height="11" rx="2" fill="#ff2a3c" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="0.6s" fill="freeze"/><animate attributeName="opacity" values="1;0.78;1" dur="2.6s" begin="1.0s" repeatCount="indefinite"/></rect>
   <rect x="576" y="128" width="11" height="11" rx="2" fill="#ff2a3c" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="0.62s" fill="freeze"/><animate attributeName="opacity" values="1;0.78;1" dur="3.1s" begin="1.02s" repeatCount="indefinite"/></rect>
-  <text x="268" y="168" fill="#f0f6fc" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13.5" font-weight="700">Systems Architect & Full-Stack Developer • Founder @ Code Kootu</text>
+  <text x="268" y="168" fill="#f0f6fc" font-family="monospace" font-size="13.5" font-weight="700">Systems Architect &amp; Full-Stack Developer • Founder @ Code Kootu</text>
   <rect x="268" y="186" width="8" height="8" rx="2" fill="#ff2a3c"/>
-  <text x="283" y="194" fill="#8b949e" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12">Aluva / Kochi, India</text>
+  <text x="283" y="194" fill="#8b949e" font-family="monospace" font-size="12">Aluva / Kochi, India</text>
 </svg>
