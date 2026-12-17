@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 from PIL import Image, ImageOps, ImageEnhance
 
 # ==============================================================================
-# NOEL VARGHESE MATHEWS — CONTRIBUTION-SQUARE MATRIX
-# Sections: HERO (photo mosaic + NOEL) • STACK • STATS • STREAK • FOOTER
+# NOEL VARGHESE MATHEWS — COMPLETE CONTRIBUTION-SQUARE MATRIX PROFILE
+# Sections: HERO (32x32 portrait + NOEL) • ABOUT • STACK • STATS • STREAK • PROJECTS • FOOTER
 # ==============================================================================
 
 CONFIG = {
@@ -15,11 +15,51 @@ CONFIG = {
     "token": os.getenv("GITHUB_TOKEN", ""),
     "hero_name": "NOEL",
     "subtitle": "Systems Architect &amp; Full-Stack Developer • Founder @ Code Kootu",
+    "education": "B.Tech CSE Student (MITS Kochi)",
     "location": "Aluva / Kochi, India",
     "avatar_candidates": [
-        "assets/noel-hero.png",
-        "assets/noel-crimson-pixel.png",
+        "assets/avatar.png",
+        "assets/avatar.jpg",
         "avatar.png",
+        "avatar.jpg",
+    ],
+    "commits": [
+        ("9f8a21c", "(HEAD -&gt; main)", "architecting Life OS — unified Next.js &amp; Supabase personal dashboard"),
+        ("7c4e109", "(code-kootu)", "leading Code Kootu across software, cybersecurity, electronics &amp; VLSI wings"),
+        ("5b1d84a", "(orthos)", "building Orthos — interactive 2D/3D engineering graphics visualizer"),
+        ("3a9c602", "(voidflow)", "engineering VOIDFLOW — smart-city flood prevention &amp; drainage telemetry"),
+        ("1e0f411", "(mits-csb)", "serving as S1 CSB Class Rep &amp; KTU College Union member @ MITS Kochi"),
+        ("0a4d912", "(origin/init)", "init: B.Tech CSE (Elevate) @ MITS Kochi | C++, Python &amp; Embedded Systems"),
+    ],
+    "projects": [
+        {
+            "name": "life-os",
+            "badge": "active",
+            "desc1": "Unified Next.js &amp; Supabase dashboard syncing college",
+            "desc2": "timetables, Google Calendar &amp; personal expenses.",
+            "langs": [("TypeScript", "#3178C6"), ("Next.js", "#e6edf3"), ("Supabase", "#3ECF8E")],
+        },
+        {
+            "name": "orthos",
+            "badge": "public",
+            "desc1": "Interactive Engineering Graphics app rendering step-by-step",
+            "desc2": "2D orthographic projections and 3D CAD views.",
+            "langs": [("TypeScript", "#3178C6"), ("Three.js", "#ff4d5a"), ("CSS", "#563d7c")],
+        },
+        {
+            "name": "voidflow",
+            "badge": "featured",
+            "desc1": "Smart-city flood-prevention and automated drainage",
+            "desc2": "redirection telemetry system (NITC Maveric / Google).",
+            "langs": [("Python", "#3776AB"), ("C++", "#00599C"), ("IoT", "#ff4d5a")],
+        },
+        {
+            "name": "codekootu.codes",
+            "badge": "org",
+            "desc1": "Official engineering collective portal for Code Kootu",
+            "desc2": "uniting software, cybersec, VLSI &amp; media wings.",
+            "langs": [("Next.js", "#e6edf3"), ("Tailwind", "#06B6D4"), ("Node.js", "#339933")],
+        },
     ],
     "socials": [
         ("GitHub", "https://github.com/noelvmathews"),
@@ -31,20 +71,26 @@ CONFIG = {
 
 THEMES = {
     "dark": {
+        "card_bg": "#11161f",
+        "card_border": "#21262d",
         "text_main": "#f0f6fc",
         "text_sub": "#8b949e",
         "text_muted": "#6e7681",
         "accent": "#ff2a3c",
+        "accent_soft": "#ff5c6c",
         "grid_empty": "#161b22",
         "levels": ["#161b22", "#4c0d16", "#8c1626", "#cf2236", "#ff3347"],
         "waffle": ["#ff2a3c", "#c91c2e", "#871421", "#4d1219", "#262c36"],
         "mono": "#ffffff",
     },
     "light": {
+        "card_bg": "#f6f8fa",
+        "card_border": "#d0d7de",
         "text_main": "#1f2328",
         "text_sub": "#59636e",
         "text_muted": "#818b98",
         "accent": "#d91c2e",
+        "accent_soft": "#e63946",
         "grid_empty": "#ebedf0",
         "levels": ["#ebedf0", "#ffccd2", "#ff8592", "#e63946", "#b80d1e"],
         "waffle": ["#d91c2e", "#ef4444", "#f87171", "#fca5a5", "#d0d7de"],
@@ -183,48 +229,55 @@ def find_avatar():
     return None
 
 
-def render_portrait_matrix(theme: dict, grid: int = 26, cell: int = 6, gap: int = 2) -> str:
+def render_portrait_matrix(theme: dict, grid: int = 32, cell: int = 5, gap: int = 1.5) -> str:
+    """High-detail 32x32 contribution-square portrait with sharpness & gamma curve."""
     avatar_file = find_avatar()
     pixels = None
     if avatar_file:
         img = Image.open(avatar_file).convert("L")
         w, h = img.size
-        side = min(w, h)
+        side = int(min(w, h) * 0.88)
         left = (w - side) // 2
-        top = int((h - side) * 0.25)
+        top = int((h - side) * 0.18)
         img = img.crop((left, top, left + side, top + side))
-        img = ImageOps.autocontrast(img, cutoff=3)
-        img = ImageEnhance.Contrast(img).enhance(1.35)
+
+        img = ImageOps.autocontrast(img, cutoff=2)
+        img = ImageEnhance.Sharpness(img).enhance(1.6)
+        img = ImageEnhance.Contrast(img).enhance(1.45)
         img = img.resize((grid, grid), Image.Resampling.LANCZOS)
         pixels = img.load()
 
     rects = []
-    ox, oy = 16, 16
+    ox, oy = 18, 18
+    step = cell + gap
+
     for y in range(grid):
         for x in range(grid):
             if pixels:
-                lum = pixels[x, y]
-                if lum < 35:
+                lum = (pixels[x, y] / 255.0) ** 0.9 * 255.0
+                if lum < 38:
                     lvl = 0
-                elif lum < 85:
+                elif lum < 88:
                     lvl = 1
-                elif lum < 140:
+                elif lum < 142:
                     lvl = 2
-                elif lum < 195:
+                elif lum < 196:
                     lvl = 3
                 else:
                     lvl = 4
             else:
                 d = math.hypot(x - grid / 2, y - grid / 2)
-                lvl = 4 if d < 6 else (3 if d < 9 else (2 if d < 11 else 0))
+                lvl = 4 if d < 7 else (3 if d < 11 else (2 if d < 14 else 0))
 
             color = theme["levels"][lvl]
-            px = ox + x * (cell + gap)
-            py = oy + y * (cell + gap)
-            delay = round((x + y) * 0.018, 3)
+            px = round(ox + x * step, 1)
+            py = round(oy + y * step, 1)
+            delay = round((x + y) * 0.015, 3)
+            target_op = "0.55" if lvl == 0 else "1"
+
             rects.append(
-                f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="1.5" fill="{color}" opacity="0">'
-                f'<animate attributeName="opacity" from="0" to="1" dur="0.28s" begin="{delay}s" fill="freeze"/>'
+                f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="1.2" fill="{color}" opacity="0">'
+                f'<animate attributeName="opacity" from="0" to="{target_op}" dur="0.25s" begin="{delay}s" fill="freeze"/>'
                 f'</rect>'
             )
     return "\n  ".join(rects)
@@ -270,14 +323,46 @@ def build_hero_svg(mode: str):
       <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <circle cx="120" cy="120" r="115" fill="url(#crimsonHalo-{mode})"/>
+  <circle cx="122" cy="122" r="118" fill="url(#crimsonHalo-{mode})"/>
   {portrait}
   {title}
-  <text x="268" y="168" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">{CONFIG['subtitle']}</text>
-  <rect x="268" y="186" width="8" height="8" rx="2" fill="{t['accent']}"/>
-  <text x="283" y="194" fill="{t['text_sub']}" font-family="monospace" font-size="12">{CONFIG['location']}</text>
+  <text x="268" y="162" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">{CONFIG['subtitle']}</text>
+  <text x="268" y="184" fill="{t['accent_soft']}" font-family="monospace" font-size="12.5" font-weight="600">{CONFIG['education']}</text>
+  <rect x="268" y="200" width="8" height="8" rx="2" fill="{t['accent']}"/>
+  <text x="283" y="208" fill="{t['text_sub']}" font-family="monospace" font-size="12">{CONFIG['location']}</text>
 </svg>"""
     with open(f"assets/hero-{mode}.svg", "w") as f:
+        f.write(svg)
+
+
+def build_about_svg(mode: str):
+    t = THEMES[mode]
+    rows = []
+    for i, (sha, branch, msg) in enumerate(CONFIG["commits"]):
+        y = 58 + i * 32
+        delay = round(0.08 * i, 2)
+        connector = (
+            f'<line x1="21" y1="{y + 6}" x2="21" y2="{y + 32}" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="1.5"/>'
+            if i < len(CONFIG["commits"]) - 1
+            else ""
+        )
+        rows.append(f"""
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="{delay}s" fill="freeze"/>
+    {connector}
+    <rect x="16" y="{y - 5}" width="10" height="10" rx="2" fill="{t['accent']}"/>
+    <text x="38" y="{y + 4}" fill="{t['accent']}" font-family="monospace" font-size="12" font-weight="700">{sha}</text>
+    <text x="100" y="{y + 4}" fill="{t['accent_soft']}" font-family="monospace" font-size="11.5">{branch}</text>
+    <text x="216" y="{y + 4}" fill="{t['text_main']}" font-family="monospace" font-size="12">{msg}</text>
+  </g>""")
+
+    svg = f"""<svg width="860" height="255" viewBox="0 0 860 255" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
+  <text x="34" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">about</text>
+  <text x="92" y="23" fill="{t['text_muted']}" font-family="monospace" font-size="12">git log --graph</text>
+  {"".join(rows)}
+</svg>"""
+    with open(f"assets/about-{mode}.svg", "w") as f:
         f.write(svg)
 
 
@@ -516,6 +601,45 @@ def build_streak_svg(stats: dict, mode: str):
         f.write(svg)
 
 
+def build_projects_svg(mode: str):
+    t = THEMES[mode]
+    cards = []
+    for idx, p in enumerate(CONFIG["projects"]):
+        col = idx % 2
+        row = idx // 2
+        x = 16 + col * 420
+        y = 42 + row * 116
+        lang_nodes = []
+        lx = x + 16
+        for lname, lcol in p["langs"]:
+            fg = t["text_main"] if lcol == "#e6edf3" else lcol
+            lang_nodes.append(f'<circle cx="{lx + 4}" cy="{y + 88}" r="3.5" fill="{fg}"/>')
+            lang_nodes.append(
+                f'<text x="{lx + 12}" y="{y + 92}" fill="{t["text_sub"]}" font-family="monospace" font-size="11">{lname}</text>'
+            )
+            lx += 16 + len(lname) * 7 + 14
+
+        cards.append(f"""
+  <g>
+    <rect x="{x}" y="{y}" width="408" height="104" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <rect x="{x + 16}" y="{y + 16}" width="9" height="9" rx="2" fill="{t['accent']}"/>
+    <text x="{x + 32}" y="{y + 24}" fill="{t['text_main']}" font-family="monospace" font-size="13" font-weight="700">{p['name']}</text>
+    <text x="{x + 392}" y="{y + 24}" text-anchor="end" fill="{t['text_muted']}" font-family="monospace" font-size="10.5">{p['badge']}</text>
+    <text x="{x + 16}" y="{y + 47}" fill="{t['text_sub']}" font-family="monospace" font-size="11.5">{p['desc1']}</text>
+    <text x="{x + 16}" y="{y + 64}" fill="{t['text_sub']}" font-family="monospace" font-size="11.5">{p['desc2']}</text>
+    {"".join(lang_nodes)}
+  </g>""")
+
+    svg = f"""<svg width="860" height="275" viewBox="0 0 860 275" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="14" width="10" height="10" rx="2" fill="{t['accent']}"/>
+  <text x="34" y="23" fill="{t['text_main']}" font-family="monospace" font-size="13.5" font-weight="700">projects</text>
+  <text x="114" y="23" fill="{t['text_muted']}" font-family="monospace" font-size="12">gh repo list --pinned</text>
+  {"".join(cards)}
+</svg>"""
+    with open(f"assets/projects-{mode}.svg", "w") as f:
+        f.write(svg)
+
+
 def build_footer_svg(mode: str):
     t = THEMES[mode]
     blocks = []
@@ -538,7 +662,7 @@ def build_footer_svg(mode: str):
 
 
 def build_readme():
-    sections = ["hero", "stack", "stats", "streak"]
+    sections = ["hero", "about", "stack", "stats", "streak", "projects"]
     blocks = []
     for sec in sections:
         blocks.append(
@@ -587,9 +711,11 @@ if __name__ == "__main__":
     data = fetch_github_data(CONFIG["username"], CONFIG["token"])
     for theme_mode in ("dark", "light"):
         build_hero_svg(theme_mode)
+        build_about_svg(theme_mode)
         build_stack_svg(theme_mode)
         build_stats_svg(data, theme_mode)
         build_streak_svg(data, theme_mode)
+        build_projects_svg(theme_mode)
         build_footer_svg(theme_mode)
     build_readme()
-    print("Generated dark + light hero, stack, stats, streak & footer SVGs.")
+    print("Generated all dark + light SVGs (hero, about, stack, stats, streak, projects, footer).")
