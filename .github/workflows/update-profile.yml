@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/build_all.py", "assets/noel-hero.png"]
+    paths: ["scripts/build_all.py", "assets/avatar.png", "assets/avatar.jpg"]
 
 permissions:
   contents: write
