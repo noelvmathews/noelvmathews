@@ -1,13 +1,12 @@
 import os
-import math
+import base64
 import json
 import urllib.request
 from datetime import datetime, timezone
-from PIL import Image, ImageOps, ImageEnhance
 
 # ==============================================================================
 # NOEL VARGHESE MATHEWS — COMPLETE CONTRIBUTION-SQUARE MATRIX PROFILE
-# Sections: HERO (32x32 portrait + NOEL) • ABOUT • STACK • STATS • STREAK • PROJECTS • FOOTER
+# Sections: HERO (light-up dotted portrait + NOEL) • ABOUT • STACK • STATS • STREAK • PROJECTS • FOOTER
 # ==============================================================================
 
 CONFIG = {
@@ -227,57 +226,38 @@ def find_avatar():
 
 
 def render_portrait_matrix(theme: dict, grid: int = 32, cell: int = 5, gap: int = 1.5) -> str:
-    """High-detail 32x32 contribution-square portrait with sharpness & gamma curve."""
+    """Embeds assets/avatar.png cleanly and reveals it with a diagonal light-up wave."""
     avatar_file = find_avatar()
-    pixels = None
-    if avatar_file:
-        img = Image.open(avatar_file).convert("L")
-        w, h = img.size
-        side = int(min(w, h) * 0.88)
-        left = (w - side) // 2
-        top = int((h - side) * 0.18)
-        img = img.crop((left, top, left + side, top + side))
-
-        img = ImageOps.autocontrast(img, cutoff=2)
-        img = ImageEnhance.Sharpness(img).enhance(1.6)
-        img = ImageEnhance.Contrast(img).enhance(1.45)
-        img = img.resize((grid, grid), Image.Resampling.LANCZOS)
-        pixels = img.load()
-
-    rects = []
     ox, oy = 18, 18
     step = cell + gap
+    size = round(grid * step - gap, 1)
 
+    if not avatar_file:
+        return f'<rect x="{ox}" y="{oy}" width="{size}" height="{size}" rx="8" fill="{theme["grid_empty"]}"/>'
+
+    mime = "image/png" if avatar_file.lower().endswith(".png") else "image/jpeg"
+    with open(avatar_file, "rb") as img_f:
+        b64_data = base64.b64encode(img_f.read()).decode("utf-8")
+
+    layers = [
+        f'<clipPath id="avatarClip"><rect x="{ox}" y="{oy}" width="{size}" height="{size}" rx="8"/></clipPath>',
+        f'<image x="{ox}" y="{oy}" width="{size}" height="{size}" href="data:{mime};base64,{b64_data}" '
+        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>',
+    ]
+
+    cover_color = "#0d1117" if theme["text_main"] == "#f0f6fc" else "#ffffff"
     for y in range(grid):
         for x in range(grid):
-            if pixels:
-                lum = (pixels[x, y] / 255.0) ** 0.9 * 255.0
-                if lum < 38:
-                    lvl = 0
-                elif lum < 88:
-                    lvl = 1
-                elif lum < 142:
-                    lvl = 2
-                elif lum < 196:
-                    lvl = 3
-                else:
-                    lvl = 4
-            else:
-                d = math.hypot(x - grid / 2, y - grid / 2)
-                lvl = 4 if d < 7 else (3 if d < 11 else (2 if d < 14 else 0))
-
-            color = theme["levels"][lvl]
             px = round(ox + x * step, 1)
             py = round(oy + y * step, 1)
-            delay = round((x + y) * 0.015, 3)
-            target_op = "0.55" if lvl == 0 else "1"
-
-            rects.append(
-                f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" rx="1.2" fill="{color}" opacity="0">'
-                f'<animate attributeName="opacity" from="0" to="{target_op}" dur="0.25s" begin="{delay}s" fill="freeze"/>'
+            delay = round((x + y) * 0.018, 3)
+            layers.append(
+                f'<rect x="{px}" y="{py}" width="{cell + 0.4}" height="{cell + 0.4}" fill="{cover_color}" opacity="1">'
+                f'<animate attributeName="opacity" from="1" to="0" dur="0.28s" begin="{delay}s" fill="freeze"/>'
                 f'</rect>'
             )
-    return "\n  ".join(rects)
+
+    return "\n  ".join(layers)
 
 
 def render_pixel_title(word: str, theme: dict, start_x: int = 268, start_y: int = 44, cell: int = 11, gap: int = 3) -> str:
