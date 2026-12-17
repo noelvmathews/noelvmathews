@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths: ["scripts/build_all.py", "assets/avatar.png", "assets/avatar.jpg"]
 
+concurrency:
+  group: readme-build
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -31,4 +35,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/*-dark.svg assets/*-light.svg README.md
           git diff --staged --quiet || git commit -m "chore: refresh live contribution matrix"
-          git push
+          git pull --rebase origin main
+          git push origin main
